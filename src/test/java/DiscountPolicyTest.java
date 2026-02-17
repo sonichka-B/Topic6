@@ -11,6 +11,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DiscountPolicyTest {
+   @ParameterizedTest
+   @ValueSource(doubles = {0.0, 10.0, 100.0})
+   void noDiscountReturnsSamePrice(double price) {
+       DiscountPolicy policy = new NoDiscountPolicy();
+       Money result = policy.apply(Money.ofDollars(price));
+       assertEquals(Money.ofDollars(price), result);
+   }
+
     @ParameterizedTest
     @CsvSource({
             "100.00, 10.0, 90.00",
